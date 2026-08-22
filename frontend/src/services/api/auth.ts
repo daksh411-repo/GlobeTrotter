@@ -1,9 +1,9 @@
 import { apiFetch } from './client';
-import { User, LoginCredentials, RegisterCredentials, AuthResponse } from '../../types/auth';
+import type { User, LoginCredentials, RegisterCredentials, AuthResponse } from '../../types/auth';
 
 export const authService = {
   async register(data: RegisterCredentials): Promise<User> {
-    const response = await apiFetch('/api/auth/register', {
+    const response = await apiFetch('/api/v1/auth/register', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -11,7 +11,7 @@ export const authService = {
   },
 
   async login(data: LoginCredentials): Promise<AuthResponse> {
-    const response = await apiFetch('/api/auth/login', {
+    const response = await apiFetch('/api/v1/auth/login', {
       method: 'POST',
       body: JSON.stringify(data),
     });
@@ -19,7 +19,7 @@ export const authService = {
   },
 
   async getCurrentUser(): Promise<User> {
-    const response = await apiFetch('/api/auth/me', {
+    const response = await apiFetch('/api/v1/auth/me', {
       method: 'GET',
     });
     return response.json();

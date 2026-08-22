@@ -1,7 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTrips } from '../../hooks/useTrips';
 
 export default function TripDetailsForm() {
+  const [tripName, setTripName] = useState('');
+  const [tripDescription, setTripDescription] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const { createTrip, loading, error } = useTrips();
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const newTrip = await createTrip({
+        title: tripName,
+        description: tripDescription,
+        start_date: startDate,
+        end_date: endDate
+      });
+      navigate(`/add-cities/${newTrip.id}`);
+    } catch (err) {
+      console.error("Failed to create trip", err);
+    }
+  };
+
   return (
     <div className="bg-background text-on-background font-body-md min-h-screen flex flex-col">
       {/* Nav Suppressed: Transactional Screen (Create Trip) */}
@@ -10,7 +33,7 @@ export default function TripDetailsForm() {
           
           {/* Header & Stepper */}
           <div className="bg-surface-container-low p-md border-b border-outline-variant/20 flex flex-col items-center">
-            <Link className="flex items-center gap-2 mb-lg self-start text-on-surface-variant hover:text-secondary transition-colors" to="/">
+            <Link className="flex items-center gap-2 mb-lg self-start text-on-surface-variant hover:text-secondary transition-colors" to="/dashboard">
               <span className="material-symbols-outlined">arrow_back</span>
               <span className="font-body-md text-body-md">Back to Dashboard</span>
             </Link>
@@ -18,7 +41,7 @@ export default function TripDetailsForm() {
             <h1 className="font-headline-md text-headline-md text-on-surface mb-lg text-center">Start a New Adventure</h1>
             
             {/* Stepper */}
-            <div className="w-full max-w-lg flex justify-between items-center relative z-0">
+            <div className="w-full max-w-[512px] flex justify-between items-center relative z-0">
               <div className="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 -z-10 -translate-y-1/2"></div>
               <div className="absolute top-1/2 left-0 w-1/4 h-0.5 bg-secondary -z-10 -translate-y-1/2"></div>
               
@@ -66,7 +89,12 @@ export default function TripDetailsForm() {
           
           {/* Form Body */}
           <div className="p-lg">
-            <form className="space-y-md flex flex-col gap-sm">
+            {error && (
+              <div className="bg-error-container text-on-error-container p-3 rounded-md mb-4 text-sm">
+                {error}
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-md flex flex-col gap-sm">
               {/* Trip Name Input */}
               <div>
                 <label className="block font-label-caps text-label-caps text-on-surface mb-xs" htmlFor="tripName">Trip Name</label>
@@ -74,7 +102,7 @@ export default function TripDetailsForm() {
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
                     <span className="material-symbols-outlined">explore</span>
                   </span>
-                  <input aria-describedby="tripNameHint" className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow" id="tripName" name="tripName" placeholder="e.g., European Summer" required type="text"/>
+                  <input value={tripName} onChange={(e) => setTripName(e.target.value)} aria-describedby="tripNameHint" className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow" id="tripName" name="tripName" placeholder="e.g., European Summer" required type="text"/>
                 </div>
                 <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant/80" id="tripNameHint">Give your adventure a memorable title.</p>
               </div>
@@ -82,7 +110,7 @@ export default function TripDetailsForm() {
               {/* Description Textarea */}
               <div>
                 <label className="block font-label-caps text-label-caps text-on-surface mb-xs" htmlFor="tripDescription">Description <span className="text-on-surface-variant font-normal">(Optional)</span></label>
-                <textarea className="w-full p-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow resize-none" id="tripDescription" name="tripDescription" placeholder="What's the vibe of this trip?" rows={3}></textarea>
+                <textarea value={tripDescription} onChange={(e) => setTripDescription(e.target.value)} className="w-full p-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow resize-none" id="tripDescription" name="tripDescription" placeholder="What's the vibe of this trip?" rows={3}></textarea>
               </div>
               
               {/* Date Range Row */}
@@ -94,7 +122,7 @@ export default function TripDetailsForm() {
                     <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
                       <span className="material-symbols-outlined">calendar_today</span>
                     </span>
-                    <input className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow text-on-surface-variant" id="startDate" name="startDate" type="date"/>
+                    <input value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow text-on-surface-variant" id="startDate" name="startDate" required type="date"/>
                   </div>
                 </div>
                 {/* End Date */}
@@ -104,20 +132,20 @@ export default function TripDetailsForm() {
                     <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
                       <span className="material-symbols-outlined">event</span>
                     </span>
-                    <input className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow text-on-surface-variant" id="endDate" name="endDate" type="date"/>
+                    <input value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-[0_2px_4px_rgba(11,28,48,0.04)] transition-shadow text-on-surface-variant" id="endDate" name="endDate" required type="date"/>
                   </div>
                 </div>
               </div>
               
               {/* Form Actions */}
               <div className="pt-lg flex justify-end items-center border-t border-outline-variant/20 mt-md">
-                <Link to="/" className="px-md py-2 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors mr-sm">
+                <Link to="/dashboard" className="px-md py-2 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors mr-sm">
                   Cancel
                 </Link>
-                <Link to="/add-cities" className="px-md py-2 bg-secondary text-on-secondary rounded-lg font-body-md text-body-md font-semibold hover:bg-secondary-container transition-colors flex items-center gap-2 shadow-[0_8px_16px_rgba(11,28,48,0.08)] active:scale-95 duration-200">
-                  Next: Select Cities
+                <button type="submit" disabled={loading} className="px-md py-2 bg-secondary text-on-secondary rounded-lg font-body-md text-body-md font-semibold hover:bg-secondary-container transition-colors flex items-center gap-2 shadow-[0_8px_16px_rgba(11,28,48,0.08)] active:scale-95 duration-200 disabled:opacity-50">
+                  {loading ? 'Creating...' : 'Next: Select Cities'}
                   <span className="material-symbols-outlined">arrow_forward</span>
-                </Link>
+                </button>
               </div>
             </form>
           </div>

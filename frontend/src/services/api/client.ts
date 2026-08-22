@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'http://localhost:8000'; // Default FastAPI port
+export const API_BASE_URL = ''; // Empty to use Vite proxy for /api
 
 export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
   const token = localStorage.getItem('token');

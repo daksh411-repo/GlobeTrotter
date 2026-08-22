@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
@@ -42,8 +42,8 @@ export default function LandingPage() {
             <a className="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors active:scale-95 duration-200" href="#">Community</a>
           </div>
           <div className="flex items-center gap-base">
-            <button className="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors px-4 py-2">Login</button>
-            <button className="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-headline-sm text-headline-sm font-semibold shadow-sm hover:brightness-95 transition-all">Sign Up</button>
+            <Link to="/auth" className="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors px-4 py-2">Login</Link>
+            <Link to="/auth" className="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-headline-sm text-headline-sm font-semibold shadow-sm hover:brightness-95 transition-all">Sign Up</Link>
           </div>
         </div>
       </nav>
