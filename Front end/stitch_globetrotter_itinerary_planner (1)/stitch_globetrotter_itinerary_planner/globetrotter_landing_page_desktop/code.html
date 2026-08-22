@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GlobeTrotter | Premium Multi-City Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001a42",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary-container": "#2a1700",
+                      "primary": "#000000",
+                      "surface": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "secondary": "#0058be",
+                      "on-primary-container": "#7c839b",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-low": "#eff4ff",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "surface-container": "#e5eeff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#b87500",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-container": "#2170e4",
+                      "inverse-surface": "#213145",
+                      "outline-variant": "#c6c6cd",
+                      "on-secondary-container": "#fefcff",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#131b2e",
+                      "tertiary": "#000000",
+                      "on-background": "#0b1c30",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#565e74",
+                      "background": "#f8f9ff",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-variant": "#d3e4fe",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "outline": "#76777d",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "primary-fixed": "#dae2fd",
+                      "on-surface": "#0b1c30",
+                      "inverse-primary": "#bec6e0",
+                      "on-surface-variant": "#45464d",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "lg": "48px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-md shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary">GlobeTrotter</span>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-headline-sm text-headline-sm font-semibold text-secondary border-b-2 border-secondary pb-1 active:scale-95 duration-200" href="#">Home</a>
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors active:scale-95 duration-200" href="#">Trips</a>
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors active:scale-95 duration-200" href="#">Budget</a>
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors active:scale-95 duration-200" href="#">Community</a>
+</div>
+<div class="flex items-center gap-base">
+<button class="font-headline-sm text-headline-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors px-4 py-2">Login</button>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-headline-sm text-headline-sm font-semibold shadow-sm hover:brightness-95 transition-all">Sign Up</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center justify-center pt-16">
+<div class="absolute inset-0 bg-cover bg-center bg-no-repeat w-full h-full" data-alt="A breathtaking, cinematic high-resolution photograph of the Amalfi Coast at golden hour, featuring stunning cliffside architecture bathed in warm, soft sunlight. The composition is expansive, allowing ample whitespace for clean UI typography. The mood is aspirational and serene, perfectly aligning with a premium travel aesthetic. The color palette emphasizes rich blues, warm terracotta, and bright highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNaFqYi8VbwhEfjfHkZkryJM1SgdP-605PoN439_p1v4LgnK08kGB7IgYuQQHX7r5T2GwBLHD-qIJXSqQVdbNgHUiO52f5Nwuz884V_YnsxI-bul71yu98ReMzo7UZBEEYyWCcWo1Lwerjja7prl8DRHm8boLiYfe950ACRLxQ1cmFQfbV8RhiXJAAeM2OberBrbB4x94IsbuGihpRzzQjqEejap0lAaOuI1nAmvyZkIw4kVX8aaXFYw')"></div>
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-[2px]"></div>
+<div class="relative z-10 max-w-container-max mx-auto px-gutter text-center fade-up flex flex-col items-center">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-tertiary mb-md max-w-4xl text-balance drop-shadow-lg">
+                    Master the Art of Multi-City Travel
+                </h1>
+<p class="font-body-lg text-body-lg text-on-tertiary/90 mb-xl max-w-2xl text-balance drop-shadow-md">
+                    Design complex itineraries effortlessly. Seamlessly orchestrate routes, collaborate in real-time, and manage your global budget with precision.
+                </p>
+<div class="flex flex-col sm:flex-row gap-base justify-center">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-headline-sm text-headline-sm shadow-md hover:bg-secondary-container transition-colors duration-300">
+                        Start Planning for Free
+                    </button>
+<button class="bg-surface/20 text-on-tertiary border border-on-tertiary/50 backdrop-blur-md px-8 py-4 rounded-lg font-headline-sm text-headline-sm hover:bg-surface/30 transition-colors duration-300 flex items-center gap-xs justify-center">
+<span class="material-symbols-outlined">play_circle</span> View Demo
+                    </button>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-xl max-w-container-max mx-auto px-gutter fade-up">
+<div class="text-center mb-xl">
+<h2 class="font-headline-md text-headline-md mb-sm text-primary">Precision Logistics, Beautifully Rendered</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Everything you need to orchestrate the perfect multi-city journey.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Feature 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_2px_4px_rgba(11,28,48,0.04)] border border-outline-variant/20 hover:shadow-[0_8px_16px_rgba(11,28,48,0.08)] transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-md text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">route</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-sm">Smart Routing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Intelligent logistics algorithms optimize your multi-city path for time, cost, and scenery.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_2px_4px_rgba(11,28,48,0.04)] border border-outline-variant/20 hover:shadow-[0_8px_16px_rgba(11,28,48,0.08)] transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-md text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-sm">Real-time Collab</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plan together seamlessly. Share editing rights and watch itinerary updates happen instantly.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0_2px_4px_rgba(11,28,48,0.04)] border border-outline-variant/20 hover:shadow-[0_8px_16px_rgba(11,28,48,0.08)] transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-md text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-sm">Budget Tracking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Keep comprehensive tabs on global spending across multiple currencies with elegant visual reporting.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg mt-auto border-t border-outline-variant/20 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center">
+<div class="font-headline-sm text-headline-sm font-bold text-primary mb-md md:mb-0">
+                GlobeTrotter
+            </div>
+<div class="flex gap-md mb-md md:mb-0">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">About</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Terms</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Contact</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                © 2024 GlobeTrotter SaaS. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>

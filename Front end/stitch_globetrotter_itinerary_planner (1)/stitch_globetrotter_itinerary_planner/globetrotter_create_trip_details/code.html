@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Start a New Adventure - GlobeTrotter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "tertiary": "#000000",
+                            "surface-container-high": "#dce9ff",
+                            "outline": "#76777d",
+                            "surface-container-low": "#eff4ff",
+                            "outline-variant": "#c6c6cd",
+                            "on-secondary-container": "#fefcff",
+                            "inverse-surface": "#213145",
+                            "surface-variant": "#d3e4fe",
+                            "secondary-fixed": "#d8e2ff",
+                            "inverse-on-surface": "#eaf1ff",
+                            "tertiary-fixed": "#ffddb8",
+                            "on-background": "#0b1c30",
+                            "surface-tint": "#565e74",
+                            "tertiary-container": "#2a1700",
+                            "error-container": "#ffdad6",
+                            "surface-container-highest": "#d3e4fe",
+                            "surface": "#f8f9ff",
+                            "surface-bright": "#f8f9ff",
+                            "on-secondary-fixed-variant": "#004395",
+                            "inverse-primary": "#bec6e0",
+                            "on-secondary-fixed": "#001a42",
+                            "error": "#ba1a1a",
+                            "on-tertiary-fixed": "#2a1700",
+                            "secondary-fixed-dim": "#adc6ff",
+                            "on-surface": "#0b1c30",
+                            "surface-container-lowest": "#ffffff",
+                            "on-secondary": "#ffffff",
+                            "primary-container": "#131b2e",
+                            "tertiary-fixed-dim": "#ffb95f",
+                            "on-tertiary-container": "#b87500",
+                            "on-primary": "#ffffff",
+                            "primary-fixed": "#dae2fd",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "secondary": "#0058be",
+                            "on-error": "#ffffff",
+                            "secondary-container": "#2170e4",
+                            "on-error-container": "#93000a",
+                            "surface-container": "#e5eeff",
+                            "on-surface-variant": "#45464d",
+                            "primary": "#000000",
+                            "on-tertiary": "#ffffff",
+                            "on-primary-fixed": "#131b2e",
+                            "surface-dim": "#cbdbf5",
+                            "on-tertiary-fixed-variant": "#653e00",
+                            "primary-fixed-dim": "#bec6e0",
+                            "on-primary-container": "#7c839b",
+                            "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "base": "8px",
+                            "sm": "12px",
+                            "md": "24px",
+                            "xs": "4px",
+                            "xl": "80px",
+                            "lg": "48px",
+                            "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                            "headline-sm": ["Plus Jakarta Sans"],
+                            "headline-md": ["Plus Jakarta Sans"],
+                            "body-lg": ["Inter"],
+                            "display-lg-mobile": ["Plus Jakarta Sans"],
+                            "display-lg": ["Plus Jakarta Sans"],
+                            "label-caps": ["Inter"],
+                            "body-md": ["Inter"],
+                            "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ambient-shadow-1 {
+            box-shadow: 0 2px 4px rgba(11, 28, 48, 0.04);
+        }
+        .ambient-shadow-2 {
+            box-shadow: 0 8px 16px rgba(11, 28, 48, 0.08);
+        }
+        .ambient-shadow-3 {
+            box-shadow: 0 16px 32px rgba(11, 28, 48, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Nav Suppressed: Transactional Screen (Create Trip) -->
+<main class="flex-grow flex items-center justify-center p-md">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl ambient-shadow-3 overflow-hidden">
+<!-- Header & Stepper -->
+<div class="bg-surface-container-low p-md border-b border-outline-variant/20 flex flex-col items-center">
+<a class="flex items-center gap-2 mb-lg self-start text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-body-md text-body-md">Back to Dashboard</span>
+</a>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-lg text-center">Start a New Adventure</h1>
+<!-- Stepper -->
+<div class="w-full max-w-lg flex justify-between items-center relative z-0">
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 -z-10 -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-0 w-1/4 h-0.5 bg-secondary -z-10 -translate-y-1/2"></div>
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-label-caps font-bold ambient-shadow-2">
+                            1
+                        </div>
+<span class="font-label-caps text-label-caps text-secondary hidden sm:block">Details</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant border-2 border-surface flex items-center justify-center font-label-caps text-label-caps">
+                            2
+                        </div>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden sm:block">Cities</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant border-2 border-surface flex items-center justify-center font-label-caps text-label-caps">
+                            3
+                        </div>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden sm:block">Activities</span>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant border-2 border-surface flex items-center justify-center font-label-caps text-label-caps">
+                            4
+                        </div>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden sm:block">Schedule</span>
+</div>
+<!-- Step 5 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant border-2 border-surface flex items-center justify-center font-label-caps text-label-caps">
+                            5
+                        </div>
+<span class="font-label-caps text-label-caps text-on-surface-variant hidden sm:block">Review</span>
+</div>
+</div>
+</div>
+<!-- Form Body -->
+<div class="p-lg">
+<form class="space-y-md flex flex-col gap-sm">
+<!-- Trip Name Input -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface mb-xs" for="tripName">Trip Name</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
+<span class="material-symbols-outlined">explore</span>
+</span>
+<input aria-describedby="tripNameHint" class="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary ambient-shadow-1 transition-shadow" id="tripName" name="tripName" placeholder="e.g., European Summer" required="" type="text"/>
+</div>
+<!-- Validation Hint -->
+<p class="mt-1 font-body-sm text-body-sm text-on-surface-variant/80" id="tripNameHint">Give your adventure a memorable title.</p>
+</div>
+<!-- Description Textarea -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface mb-xs" for="tripDescription">Description <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+<textarea class="w-full p-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary ambient-shadow-1 transition-shadow resize-none" id="tripDescription" name="tripDescription" placeholder="What's the vibe of this trip?" rows="3"></textarea>
+</div>
+<!-- Date Range Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Start Date -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface mb-xs" for="startDate">Start Date</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
+<span class="material-symbols-outlined">calendar_today</span>
+</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary ambient-shadow-1 transition-shadow text-on-surface-variant" id="startDate" name="startDate" type="date"/>
+</div>
+</div>
+<!-- End Date -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface mb-xs" for="endDate">End Date</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
+<span class="material-symbols-outlined">event</span>
+</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary ambient-shadow-1 transition-shadow text-on-surface-variant" id="endDate" name="endDate" type="date"/>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="pt-lg flex justify-end items-center border-t border-outline-variant/20 mt-md">
+<button class="px-md py-2 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors mr-sm" type="button">
+                            Cancel
+                        </button>
+<button class="px-md py-2 bg-secondary text-on-secondary rounded-lg font-body-md text-body-md font-semibold hover:bg-secondary-container transition-colors flex items-center gap-2 ambient-shadow-2 active:scale-95 duration-200" type="submit">
+                            Next: Select Cities
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</body></html>
